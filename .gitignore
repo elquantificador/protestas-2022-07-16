@@ -6,9 +6,10 @@
 Rplots.pdf
 desktop.ini
 
-# Datos: data/raw se versiona en este repositorio porque sus insumos no se
-# pueden volver a descargar (ver documentation/ficha.md). Los derivados se
-# regeneran con MASTER.R.
+# Datos: las bases de LAPOP no se pueden redistribuir. Se descargan a mano
+# (ver documentation/ficha.md); los derivados se regeneran con MASTER.R.
+data/raw/*
+!data/raw/README.md
 data/intermediate/*
 data/final/*
 !data/intermediate/README.md

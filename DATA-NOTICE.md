@@ -6,11 +6,15 @@ términos de uso, citación y redistribución. Consulta
 `documentation/fuentes.csv` y el sitio de cada institución antes de
 reutilizarlos.
 
-`data/raw/` contiene las bases públicas del Barómetro de las Américas de LAPOP
-para Ecuador (2004 a 2021) que el autor versionó en 2022. Se mantienen en el
-repositorio porque la copia en Google Drive que usaba el código ya no existe y
-el sitio de LAPOP no permite una descarga automática. Cita a LAPOP como fuente
-(www.LapopSurveys.org) si las reutilizas.
+Las bases del Barómetro de las Américas (AmericasBarometer) no se incluyen en
+este repositorio. El acuerdo de uso de LAPOP Lab no permite distribuir,
+compartir ni publicar los datos en ninguna forma; solo permite compartir el
+código de replicación. Descárgalas gratis desde el sitio oficial de LAPOP Lab,
+en el Center for Global Democracy de Vanderbilt University:
+https://www.vanderbilt.edu/center-for-global-democracy/data/
+Al entrar aceptas su acuerdo de uso. Toda publicación que use estos datos debe
+incluir la nota: "These data were supplied by LAPOP Lab at Vanderbilt
+University, which takes no responsibility for any interpretation of the data."
 
 Las tablas y figuras elaboradas por LIDE se distribuyen bajo CC BY-NC 4.0
 según `LICENSE-content`, siempre que los términos de las fuentes lo permitan.

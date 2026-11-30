@@ -50,27 +50,25 @@ muestral de LAPOP: conglomerados `upm`, estratos `estratopri` y pesos
 
 | Fuente | Institución | Periodo | Acceso | Script |
 |---|---|---|---|---|
-| Barómetro de las Américas, bases públicas de Ecuador por ola (`.dta` y `.csv`) y base combinada 2004-2019 (`.Rdata`) | Latin American Public Opinion Project (LAPOP), Vanderbilt University | 2004 a 2021 (batería de protestas, 2006 a 2019) | Versionadas en `data/raw/` | `code/cleaning/01_clean_lapop.R` |
+| Barómetro de las Américas, bases públicas de Ecuador por ola (`.dta` y `.csv`) y base combinada 2004-2019 (`.Rdata`) | Latin American Public Opinion Project (LAPOP), Vanderbilt University | 2004 a 2021 (batería de protestas, 2006 a 2019) | Descarga manual desde LAPOP Lab | `code/cleaning/01_clean_lapop.R` |
 
-Los datos de `data/raw/` se versionan porque no hay forma de descargarlos de
-nuevo automáticamente:
+Las bases del Barómetro de las Américas (AmericasBarometer) no se incluyen en
+este repositorio. El acuerdo de uso de LAPOP Lab no permite distribuir,
+compartir ni publicar los datos en ninguna forma; solo permite compartir el
+código de replicación. Descárgalas gratis desde el sitio oficial de LAPOP Lab,
+en el Center for Global Democracy de Vanderbilt University:
+https://www.vanderbilt.edu/center-for-global-democracy/data/
+Al entrar aceptas su acuerdo de uso. Toda publicación que use estos datos debe
+incluir la nota: "These data were supplied by LAPOP Lab at Vanderbilt
+University, which takes no responsibility for any interpretation of the data."
 
-- El código original descargaba la base ya procesada desde Google Drive (id
-  `1vthrTkGdU6BaNO-xOC9fF1f3g1NItYJc`). En noviembre de 2026 ese enlace
-  devuelve 404. El script, `protestas_download.R`, está archivado en
-  `documentation/archive/code/`.
-- El sitio de LAPOP
-  (http://datasets.americasbarometer.org/database/index.php?freeUser=true)
-  exige navegar el portal para descargar cada ola.
-- Los archivos se recuperaron sin cambios del historial de este repositorio
-  (agregados desde el commit `2f8b093` y retirados en `222593c`): son los
-  mismos que usó el autor en 2022. `LAPOP 2004-2019 Merged.Rdata` viene de
-  otro proyecto del autor (`hbc-v2`) y su construcción no está documentada
-  aquí.
-
-Para actualizar los insumos desde LAPOP, descarga a mano las bases de Ecuador
-y colócalas con los mismos nombres en `data/raw/dta/`, `data/raw/csv/` y
-`data/raw/rdata/`.
+Coloca las bases de Ecuador por ola en `data/raw/dta/ecuAAAA.dta` (2004 a
+2021) y las mismas olas en CSV en `data/raw/csv/dfAAAA.csv` (2004 a 2019).
+`data/raw/rdata/LAPOP 2004-2019 Merged.Rdata` (objeto `df_all`) es la base
+combinada 2004 a 2019 que armó el autor a partir de esas olas; su
+construcción no está documentada en este repositorio. El código original las
+bajaba de una copia en Google Drive que ya no existe; ese script está en
+`documentation/archive/code/`.
 
 ## Salidas
 

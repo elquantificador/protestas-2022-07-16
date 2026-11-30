@@ -21,7 +21,7 @@ library(car) # for recode
 # Load dataframes -------------------------------------------------------------------------------------------------------------
 
 # I downloaded the databases for all available years until 2019 from the LAPOP website (these are the fully free)
-# http://datasets.americasbarometer.org/database/index.php?freeUser=true
+# https://www.vanderbilt.edu/center-for-global-democracy/data/
 
 # These are the dta dataframes with no value labels for each year
 
