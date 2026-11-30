@@ -25,31 +25,31 @@ library(car) # for recode
 
 # These are the dta dataframes with no value labels for each year
 
-df_2021<-read_dta('data/dta/ecu2021.dta')
-df_2019<-read_dta('data/dta/ecu2019.dta')
-df_2016<-read_dta('data/dta/ecu2016.dta')
-df_2014<-read_dta('data/dta/ecu2014.dta')
-df_2012<-read_dta('data/dta/ecu2012.dta')
-df_2010<-read_dta('data/dta/ecu2010.dta')
-df_2008<-read_dta('data/dta/ecu2008.dta')
-df_2006<-read_dta('data/dta/ecu2006.dta')
-df_2004<-read_dta('data/dta/ecu2004.dta')
+df_2021<-read_dta('data/raw/dta/ecu2021.dta')
+df_2019<-read_dta('data/raw/dta/ecu2019.dta')
+df_2016<-read_dta('data/raw/dta/ecu2016.dta')
+df_2014<-read_dta('data/raw/dta/ecu2014.dta')
+df_2012<-read_dta('data/raw/dta/ecu2012.dta')
+df_2010<-read_dta('data/raw/dta/ecu2010.dta')
+df_2008<-read_dta('data/raw/dta/ecu2008.dta')
+df_2006<-read_dta('data/raw/dta/ecu2006.dta')
+df_2004<-read_dta('data/raw/dta/ecu2004.dta')
 
 # These are csv dataframes, exported from Stata. These do have value labels, might be necessary for some variables
 # (I didn't know I could apply the value labels with the labelled package back then, sorry)
 
-dfc_2019<-read_csv('data/csv/df2019.csv', show_col_types = F)
-dfc_2016<-read_csv('data/csv/df2016.csv', show_col_types = F)
-dfc_2014<-read_csv('data/csv/df2014.csv', show_col_types = F)
-dfc_2012<-read_csv('data/csv/df2012.csv', show_col_types = F)
-dfc_2010<-read_csv('data/csv/df2010.csv', show_col_types = F)
-dfc_2008<-read_csv('data/csv/df2008.csv', show_col_types = F)
-dfc_2006<-read_csv('data/csv/df2006.csv', show_col_types = F)
-dfc_2004<-read_csv('data/csv/df2004.csv', show_col_types = F)
+dfc_2019<-read_csv('data/raw/csv/df2019.csv', show_col_types = F)
+dfc_2016<-read_csv('data/raw/csv/df2016.csv', show_col_types = F)
+dfc_2014<-read_csv('data/raw/csv/df2014.csv', show_col_types = F)
+dfc_2012<-read_csv('data/raw/csv/df2012.csv', show_col_types = F)
+dfc_2010<-read_csv('data/raw/csv/df2010.csv', show_col_types = F)
+dfc_2008<-read_csv('data/raw/csv/df2008.csv', show_col_types = F)
+dfc_2006<-read_csv('data/raw/csv/df2006.csv', show_col_types = F)
+dfc_2004<-read_csv('data/raw/csv/df2004.csv', show_col_types = F)
 
 # Below the full, merged dataframe as found in the LAPOP website, loaded as an R object from the other project
 
-load('data/rdata/LAPOP 2004-2019 Merged.Rdata') 
+load('data/raw/rdata/LAPOP 2004-2019 Merged.Rdata') 
 
 # This one I loaded into a separate script and then saved as an .RData file, because it was very heavy and GitHub wouldn't have it.
 
@@ -968,17 +968,17 @@ df<-subset(df, year != 2021)
 
 # Save them as R objects to use them later
 
-save(df_2019,file = 'data/rdata/LAPOP 2019 Manipulated Dataframe.Rdata')
-save(df_2016,file = 'data/rdata/LAPOP 2016 Manipulated Dataframe.Rdata')
-save(df_2014,file = 'data/rdata/LAPOP 2014 Manipulated Dataframe.Rdata')
-save(df_2012,file = 'data/rdata/LAPOP 2012 Manipulated Dataframe.Rdata')
-save(df_2010,file = 'data/rdata/LAPOP 2010 Manipulated Dataframe.Rdata')
-save(df_2008,file = 'data/rdata/LAPOP 2008 Manipulated Dataframe.Rdata')
-save(df_2006,file = 'data/rdata/LAPOP 2006 Manipulated Dataframe.Rdata')
-save(df_2004,file = 'data/rdata/LAPOP 2004 Manipulated Dataframe.Rdata')
-save(df46, file = 'data/rdata/LAPOP 2014-2016 Manipulated Dataframe.Rdata')
-save(df, file = 'data/rdata/LAPOP 2004-2019 Manipulated Dataframe.Rdata')
-save(df_w21, file = 'data/rdata/LAPOP 2004-2021 Manipulated Dataframe.Rdata')
+save(df_2019,file = 'data/intermediate/LAPOP 2019 Manipulated Dataframe.Rdata')
+save(df_2016,file = 'data/intermediate/LAPOP 2016 Manipulated Dataframe.Rdata')
+save(df_2014,file = 'data/intermediate/LAPOP 2014 Manipulated Dataframe.Rdata')
+save(df_2012,file = 'data/intermediate/LAPOP 2012 Manipulated Dataframe.Rdata')
+save(df_2010,file = 'data/intermediate/LAPOP 2010 Manipulated Dataframe.Rdata')
+save(df_2008,file = 'data/intermediate/LAPOP 2008 Manipulated Dataframe.Rdata')
+save(df_2006,file = 'data/intermediate/LAPOP 2006 Manipulated Dataframe.Rdata')
+save(df_2004,file = 'data/intermediate/LAPOP 2004 Manipulated Dataframe.Rdata')
+save(df46, file = 'data/final/LAPOP 2014-2016 Manipulated Dataframe.Rdata')
+save(df, file = 'data/final/LAPOP 2004-2019 Manipulated Dataframe.Rdata')
+save(df_w21, file = 'data/final/LAPOP 2004-2021 Manipulated Dataframe.Rdata')
 
 # Delete everything but what is needed ------------------------------------------------------------------------------------------------------
 

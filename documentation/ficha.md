@@ -7,55 +7,116 @@ repositorios.
 ## Identificación
 
 - **Título:** Una perspectiva cuantitativa sobre las protestas en Ecuador
-- **Descripción del repositorio:** Repositorio del artículo de Daniel Sánchez: "Una perspectiva cuantitativa sobre las protestas en Ecuador"
 - **Autoría:** Daniel Sánchez Pazmiño
 - **Fecha de publicación:** 2022-07-16
-- **Artículo publicado:** https://elquantificador.org/post/valores/perspectiva-cuantitativa-protestas-ecuador/
+- **Artículo publicado:** https://elquantificador.org/post/politica/perspectiva-cuantitativa-protestas-ecuador/
 - **Categoría:** Política; Valores y comportamiento (el sitio lista ambas)
 - **Edición:** Julio 2022-Enero 2023
 
 ## Estado
 
-Publicado el 2022-07-16. En el sitio, el repositorio enlazado es `dsanchezp18/protests-article`; este es su repositorio en la organización.
+Publicado el 2022-07-16. El texto publicado está en `article/index.md` y el
+PDF en `pdf/articulos/2022-07-16-protestas.pdf`. En el sitio, el repositorio
+enlazado es `dsanchezp18/protests-article`; este es su repositorio en la
+organización.
+
+En 2026 el repositorio se adaptó a la plantilla: `MASTER.R` corre la limpieza
+y el análisis de punta a punta y reproduce las dos figuras y las cifras del
+artículo (ver "Reproducción").
 
 ## Pregunta y alcance
 
-El artículo usa el Barómetro de las Américas de LAPOP para describir cómo se comportan los ecuatorianos frente a las protestas tras los 18 días de movilizaciones de junio de 2022: quiénes participan en protestas y cómo se relaciona esa participación con el respeto al derecho a protestar, la aprobación presidencial y la identificación política. La cobertura es nacional; la encuesta incluye preguntas sobre protestas desde 2006 y su última ronda con esas preguntas fue a inicios de 2019. La unidad de análisis es la persona encuestada.
+El artículo usa el Barómetro de las Américas de LAPOP para describir cómo se
+comportan los ecuatorianos frente a las protestas tras los 18 días de
+movilizaciones de junio de 2022: quiénes participan en protestas y cómo se
+relaciona esa participación con el respeto al derecho a protestar, la
+aprobación presidencial y la identificación política. La cobertura es
+nacional; la batería de protestas va de 2006 a 2019 (la ronda 2016 se levantó
+de noviembre de 2016 a enero de 2017). La unidad de análisis es la persona
+encuestada en edad de votar (16 años o más). Las estimaciones usan el diseño
+muestral de LAPOP: conglomerados `upm`, estratos `estratopri` y pesos
+`weight1500`.
 
 ## Requisitos
 
-- R: no documentada en el repositorio.
-- Paquetes de R: broom, car, haven, openxlsx, patchwork, survey, tidyverse. `protestas_analysis.R` los instala si faltan y `protestas_data_manipulation.R` los carga con `library()`.
+- R 4.5.2 (versión con la que se verificó la corrida de 2026; el registro está
+  en `outputs/tables/session_info.txt`).
+- Paquetes de R: broom 1.0.12, car 3.1-5, haven 2.5.5, openxlsx 4.2.8.1,
+  patchwork 1.3.2, purrr 1.2.1, survey 4.5, tidyverse 2.0.0.
+- Otros programas o pasos manuales: no se requieren. Los scripts ya no
+  instalan paquetes; si falta alguno, instálalo antes de correr `MASTER.R`.
 
 ## Fuentes de datos
 
 | Fuente | Institución | Periodo | Acceso | Script |
 |---|---|---|---|---|
-| Barómetro de las Américas, bases públicas de Ecuador por ola (`.dta`) | Latin American Public Opinion Project (LAPOP), Vanderbilt University | 2004 a 2021 (la batería de protestas, de 2006 a 2019) | Manual: descarga desde el sitio de LAPOP | `code/protestas_data_manipulation.R` |
-| Base consolidada de LAPOP para el análisis (archivo `.Rdata` en Google Drive) | LIDE, a partir de los datos públicos de LAPOP | 2004 a 2019 | Descarga automática desde Google Drive (id `1vthrTkGdU6BaNO-xOC9fF1f3g1NItYJc`) | `code/protestas_download.R` |
+| Barómetro de las Américas, bases públicas de Ecuador por ola (`.dta` y `.csv`) y base combinada 2004-2019 (`.Rdata`) | Latin American Public Opinion Project (LAPOP), Vanderbilt University | 2004 a 2021 (batería de protestas, 2006 a 2019) | Versionadas en `data/raw/` | `code/cleaning/01_clean_lapop.R` |
 
-Enlace de LAPOP citado en el script: http://datasets.americasbarometer.org/database/index.php?freeUser=true. Para correr `code/protestas_data_manipulation.R` hay que colocar los archivos `ecu2004.dta` a `ecu2021.dta` en `data/dta/` (la carpeta `data/` no se versiona). El script también lee `data/csv/df20XX.csv` y `data/rdata/LAPOP 2004-2019 Merged.Rdata`; el origen de esos archivos no está documentado en el repositorio.
+Los datos de `data/raw/` se versionan porque no hay forma de descargarlos de
+nuevo automáticamente:
+
+- El código original descargaba la base ya procesada desde Google Drive (id
+  `1vthrTkGdU6BaNO-xOC9fF1f3g1NItYJc`). En noviembre de 2026 ese enlace
+  devuelve 404. El script, `protestas_download.R`, está archivado en
+  `documentation/archive/code/`.
+- El sitio de LAPOP
+  (http://datasets.americasbarometer.org/database/index.php?freeUser=true)
+  exige navegar el portal para descargar cada ola.
+- Los archivos se recuperaron sin cambios del historial de este repositorio
+  (agregados desde el commit `2f8b093` y retirados en `222593c`): son los
+  mismos que usó el autor en 2022. `LAPOP 2004-2019 Merged.Rdata` viene de
+  otro proyecto del autor (`hbc-v2`) y su construcción no está documentada
+  aquí.
+
+Para actualizar los insumos desde LAPOP, descarga a mano las bases de Ecuador
+y colócalas con los mismos nombres en `data/raw/dta/`, `data/raw/csv/` y
+`data/raw/rdata/`.
 
 ## Salidas
 
-- `images/graf1-participacion-protestas.png`: participación en protestas en Ecuador a lo largo de las olas de la encuesta.
-- `images/graf2-politica-y-protestas.png`: relación entre variables políticas y la participación en protestas.
-- `data/rdata/LAPOP AAAA Manipulated Dataframe.Rdata` (y las versiones combinadas 2004-2019, 2004-2021 y 2014-2016): bases procesadas que guarda `code/protestas_data_manipulation.R`; no están versionadas.
-- `report/texto-articulo.Rmd`, `.html` y `.docx`: texto del artículo; el Rmd carga las figuras desde `images/`.
+- `data/intermediate/LAPOP AAAA Manipulated Dataframe.Rdata`: bases
+  recodificadas por ola.
+- `data/final/LAPOP 2004-2019 Manipulated Dataframe.Rdata`: base combinada
+  que usa el análisis (`df`). También se escriben las combinadas 2004-2021 y
+  2014-2016.
+- `outputs/graphs/graf1-participacion-protestas.png`: participación en
+  protestas por ola, 2006-2019 (gráfico 1 del artículo).
+- `outputs/graphs/graf2-politica-y-protestas.png`: aprobación de las protestas
+  y del Presidente por ola (gráfico 2 del artículo).
+- `outputs/tables/session_info.txt`: registro de la corrida.
+- Las figuras publicadas están en `article/images/` con los mismos nombres.
 
-## Cómo replicar en este repositorio
+## Reproducción
 
-El README anterior da tres pasos, que coinciden con los scripts. Abre `protests-article.Rproj` y corre desde la raíz.
+Verificación de noviembre de 2026 con R 4.5.2:
 
-1. `code/protestas_download.R`: descarga la base consolidada desde Google Drive a un archivo temporal y la carga en memoria con `load()`.
-2. `code/protestas_data_manipulation.R`: procesa las bases de LAPOP y guarda las bases manipuladas en `data/rdata/`. Necesita los archivos de LAPOP colocados a mano (ver "Fuentes de datos"). El propio script advierte que debe correrse completo cada vez.
-3. `code/protestas_analysis.R`: hace `source('code/protestas_download.R')` por su cuenta, de modo que obtiene los datos de Drive y no de los archivos del paso 2, y genera las dos figuras en `images/`. Por eso el paso 2 solo hace falta para reconstruir la base desde LAPOP.
-4. Para ver el artículo, abre `report/texto-articulo.Rmd` y usa Knit.
+- La base `data/final/LAPOP 2004-2019 Manipulated Dataframe.Rdata` que genera
+  `01_clean_lapop.R` es idéntica, variable por variable (17 992 filas y 1 086
+  columnas), a la que el autor versionó en 2022 y que el análisis descargaba
+  de Drive.
+- Las cifras coinciden con el texto: participación en protestas de 21,6 % en
+  2006 y 7,7 % en 2019; aprobación de las protestas en general de 74 % entre
+  quienes protestan y 57 % entre quienes no; aprobación de las protestas de la
+  oposición de 62 % y 55 %.
+- Las dos figuras coinciden visualmente con las de `article/images/`; los
+  archivos no son idénticos byte a byte por cambios de versión de ggplot2.
+
+## Cambios al adaptar el repositorio
+
+- `code/protestas_data_manipulation.R` pasó a
+  `code/cleaning/01_clean_lapop.R` y `code/protestas_analysis.R` a
+  `code/analysis/01_describe_protestas.R`. Solo cambiaron rutas: el análisis
+  lee la base combinada de `data/final/` en lugar de descargarla de Drive, y
+  los bloques `if(!require()) install.packages()` se cambiaron por
+  `library()`.
+- `images/` pasó a `outputs/graphs/`; `report/` (texto en Rmd, HTML y DOCX) y
+  los `.Rhistory` del autor pasaron a `documentation/archive/`.
 
 ## README anterior
 
 Texto del README de este repositorio antes de adoptar el README estándar,
-conservado sin cambios de contenido para no perder información.
+conservado sin cambios de contenido para no perder información. Las rutas que
+menciona son las anteriores a la adaptación.
 
 ### Una perspectiva cuantitativa sobre las protestas en Ecuador
 

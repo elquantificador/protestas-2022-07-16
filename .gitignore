@@ -1,5 +1,23 @@
-.Rproj.user
+# RStudio y R
+.Rproj.user/
 .Rhistory
 .RData
 .Ruserdata
+Rplots.pdf
 desktop.ini
+
+# Datos: data/raw se versiona en este repositorio porque sus insumos no se
+# pueden volver a descargar (ver documentation/ficha.md). Los derivados se
+# regeneran con MASTER.R.
+data/intermediate/*
+data/final/*
+!data/intermediate/README.md
+!data/final/README.md
+
+# Renders del artículo
+article/index.html
+article/*_files/
+
+# Intermedios del PDF del artículo. El PDF final, outputs/pdf/, se versiona.
+code/pdf/build/
+code/pdf/__pycache__/

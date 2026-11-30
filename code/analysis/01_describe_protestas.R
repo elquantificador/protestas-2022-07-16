@@ -4,19 +4,21 @@
 
 # ---- LIBRERIAS ----
 
-# Este código es para instalar las librerías que necesite el usuario para compilar el código
+# Los paquetes se cargan con library(); si falta alguno, instálalo fuera del
+# pipeline (ver documentation/ficha.md)
 
-if(!require(survey)) install.packages("survey", repos = "http://cran.us.r-project.org")
-if(!require(tidyverse)) install.packages("tidyverse", repos = "http://cran.us.r-project.org")
-if(!require(patchwork)) install.packages("patchwork", repos = "http://cran.us.r-project.org")
-if(!require(openxlsx)) install.packages("openxlsx", repos = "http://cran.us.r-project.org")
-if(!require(haven)) install.packages("haven", repos = "http://cran.us.r-project.org")
+library(survey)
+library(tidyverse)
+library(patchwork)
+library(openxlsx)
+library(haven)
 
 # ---- DATOS ----
 
-# Cargamos los datos de forma dinámica haciendo source al script de carga de datos
+# Cargamos la base consolidada que escribe code/cleaning/01_clean_lapop.R (antes
+# se descargaba de Google Drive, enlace que ya no responde)
 
-source('code/protestas_download.R')
+load('data/final/LAPOP 2004-2019 Manipulated Dataframe.Rdata')
 
 # df <- read.csv('data/protests_data.csv') # Esta es la misma base de datos que está subida en nuestro drive. Un error de paquetes no me permite descargar.
 
@@ -117,7 +119,7 @@ prot_part_graf<-
   theme_article_ds+
   theme(axis.ticks = element_blank())
 
-ggsave("images/graf1-participacion-protestas.png", device = "png", width = 12.5, height = 7, dpi = 900)
+ggsave("outputs/graphs/graf1-participacion-protestas.png", device = "png", width = 12.5, height = 7, dpi = 900)
 
 # Algunas cifras para el texto:
 
@@ -345,7 +347,7 @@ protestas_graph + pol_graph +
                   theme = theme(plot.caption = element_text(hjust = 0, face = 'italic'),
                                 plot.title = element_text(hjust = 0.5)))
 
-ggsave("images/graf2-politica-y-protestas.png", device = "png", width = 12.5, height = 7, dpi = 900)
+ggsave("outputs/graphs/graf2-politica-y-protestas.png", device = "png", width = 12.5, height = 7, dpi = 900)
 
 # Tabulaciones cruzadas finales para %'s presentados al final y generación de la tabla:
 
