@@ -14,7 +14,7 @@ tags:
 - LAPOP
 - Opinión pública
 description: El Ecuador finalizó junio del 2022 con 18 días de fuertes protestas contra el gobierno, por lo que consideramos importante darle una mirada cuantitativa a los datos de la protesta social. Nos encontramos con algunos hallazgos interesantes sobre cómo los ecuatorianos se comportan en los tiempos de protesta.
-doc_id: QNT-8CC4-1394-8198
+doc_id: QNT-E60D-D30A-6245
 edition: Julio 2022-Enero 2023
 bibliography: references.bib
 csl: citation-es.csl
@@ -62,21 +62,51 @@ Un hecho que salta a la vista es que el período de menor tolerancia a la protes
 
 ### Aprobación al derecho a protestar por participación de los últimos 12 meses en protestas
 
-::: {#tbl-panel layout-ncol="2"}
-| Ha participado en una protesta | Aprueba | No aprueba |
-|--------------------------------|---------|------------|
-| Sí                             | 74%     | 26%        |
-| No                             | 57%     | 43%        |
-
-: Aprobación del derecho a protestar en general
-
-| Ha participado en una protesta | Aprueba | No aprueba |
-|--------------------------------|---------|------------|
-| Sí                             | 62%     | 38%        |
-| No                             | 55%     | 45%        |
-
-: Aprobación del derecho a protestar de opositores al gobierno
-:::
+```{=typst}
+#place(
+  auto,
+  float: true,
+  clearance: 1.8em,
+  block(width: 100%, breakable: false, {
+    set align(left)
+    set par(justify: false, leading: 0.6em, spacing: 0.7em)
+    set text(hyphenate: false)
+text(size: 9.5pt, weight: 700, fill: titulos)[Aprobación del derecho a protestar en general]
+    v(4pt)
+    table(
+      columns: (2.2fr, 1fr, 1fr),
+      align: (left, center, center),
+      stroke: none,
+      inset: (x: 5pt, top: 3.5pt, bottom: 4.5pt),
+      table.hline(y: 0, stroke: 0.9pt + titulos),
+      table.header([Ha participado en una protesta], [Aprueba], [No aprueba]),
+      table.hline(y: 1, stroke: 0.5pt + titulos),
+      [Sí], [74%], [26%],
+      [No], [57%], [43%],
+      table.hline(y: 3, stroke: 0.9pt + titulos),
+    )
+    v(4pt)
+    text(size: 7.5pt, fill: gris)[Porcentaje histórico de cada fila. Fuente: Barómetro de las Américas (LAPOP).]
+    v(14pt)
+text(size: 9.5pt, weight: 700, fill: titulos)[Aprobación del derecho a protestar de opositores al gobierno]
+    v(4pt)
+    table(
+      columns: (2.2fr, 1fr, 1fr),
+      align: (left, center, center),
+      stroke: none,
+      inset: (x: 5pt, top: 3.5pt, bottom: 4.5pt),
+      table.hline(y: 0, stroke: 0.9pt + titulos),
+      table.header([Ha participado en una protesta], [Aprueba], [No aprueba]),
+      table.hline(y: 1, stroke: 0.5pt + titulos),
+      [Sí], [62%], [38%],
+      [No], [55%], [45%],
+      table.hline(y: 3, stroke: 0.9pt + titulos),
+    )
+    v(4pt)
+    text(size: 7.5pt, fill: gris)[Porcentaje histórico de cada fila. Fuente: Barómetro de las Américas (LAPOP).]
+  }),
+)
+```
 
 La tabla anterior nos muestra el porcentaje histórico de dos tipos de aprobación a las protestas clasificado por la participación en protestas. Como se esperaría, un protestante es más propenso a aprobar el derecho de protestar que alguien que no ha protestado. Sin embargo, también se esperaría que quienes participan en protestas aprueben ampliamente el derecho a protestar en cualquier ámbito, pero existe un 26% de ellos que *no* lo han aprobado históricamente. Respecto al apoyo a las protestas de los grupos de oposición al gobierno, los porcentajes son peores: históricamente un 38% de protestantes no aprueba ese derecho. Este es un fenómeno extraño y preocupante que merece ser observado más a fondo en el futuro, con datos actualizados.
 
