@@ -1,0 +1,117 @@
+{
+  "id": "protestas-2022-grafico1",
+  "kind": "panel-ci",
+  "config": {
+    "title": "Participación en protestas del Ecuador 2006-2019",
+    "subtitle": "¿En los últimos 12 meses ha participado en una manifestación o protesta pública?",
+    "mark": "bar",
+    "panel": "panel",
+    "category": "category",
+    "series": "series",
+    "value": "value",
+    "low": "low",
+    "high": "high",
+    "label": "label",
+    "label_position": "inside",
+    "panels": [
+      {
+        "id": "participacion",
+        "y_label": "% de personas mayores a 16 que han protestado",
+        "dividers": [
+          {
+            "at": 0.5
+          },
+          {
+            "at": 3.45
+          },
+          {
+            "at": 5.55
+          },
+          {
+            "at": 7.5
+          }
+        ]
+      }
+    ],
+    "divider_color": "#F44D54",
+    "divider_width": 2.5,
+    "palette": {
+      "Participó": "#09A4CC"
+    },
+    "bar_stroke": "#000000",
+    "bar_width": 0.7,
+    "hide_legend": true,
+    "hide_value_axis": true,
+    "value_domain": [0, 25],
+    "value_label": "Personas que protestaron",
+    "value_unit": "%",
+    "decimals": 2,
+    "source_note": "Fuente: El Barómetro de las Américas por el Proyecto de Opinión Pública de América Latina (LAPOP), www.LapopSurveys.org. Las barras representan intervalos de confianza del 95% con errores ajustados por diseño muestral multietapa estratificado. Las líneas punteadas representan protestas de importancia en el país. Las encuestas fueron realizadas de enero a marzo de cada año, excepto la ronda 2016, realizada de noviembre 2016 a enero 2017. Las cifras representan el porcentaje de personas que han protestado en los últimos 12 meses sobre el total de personas en edad de votar (mayores a 16)."
+  },
+  "source_script": "code/analysis/02_export_observable_json.R",
+  "data": [
+    {
+      "category": "2006",
+      "series": "Participó",
+      "value": 21.5672,
+      "low": 19.1816,
+      "high": 23.9528,
+      "panel": "participacion",
+      "label": "21,57"
+    },
+    {
+      "category": "2008",
+      "series": "Participó",
+      "value": 14.9139,
+      "low": 12.9882,
+      "high": 16.8395,
+      "panel": "participacion",
+      "label": "14,91"
+    },
+    {
+      "category": "2010",
+      "series": "Participó",
+      "value": 7.8941,
+      "low": 6.4225,
+      "high": 9.3656,
+      "panel": "participacion",
+      "label": "7,89"
+    },
+    {
+      "category": "2012",
+      "series": "Participó",
+      "value": 6.9705,
+      "low": 5.4503,
+      "high": 8.4908,
+      "panel": "participacion",
+      "label": "6,97"
+    },
+    {
+      "category": "2014",
+      "series": "Participó",
+      "value": 6.8166,
+      "low": 5.0636,
+      "high": 8.5697,
+      "panel": "participacion",
+      "label": "6,82"
+    },
+    {
+      "category": "2016",
+      "series": "Participó",
+      "value": 4.6693,
+      "low": 3.5822,
+      "high": 5.7564,
+      "panel": "participacion",
+      "label": "4,67"
+    },
+    {
+      "category": "2019",
+      "series": "Participó",
+      "value": 7.6571,
+      "low": 6.3712,
+      "high": 8.943,
+      "panel": "participacion",
+      "label": "7,66"
+    }
+  ]
+}

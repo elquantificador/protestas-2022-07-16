@@ -1,0 +1,319 @@
+{
+  "id": "protestas-2022-grafico2",
+  "kind": "panel-ci",
+  "config": {
+    "title": "Actitudes políticas de los ecuatorianos en edad de votar 2006-2019",
+    "mark": "line",
+    "panel": "panel",
+    "category": "category",
+    "series": "series",
+    "value": "value",
+    "low": "low",
+    "high": "high",
+    "category_order": ["2004", "2006", "2008", "2010", "2012", "2014", "2016", "2019"],
+    "panels": [
+      {
+        "id": "protestas",
+        "title": "Actitudes hacia protestas",
+        "subtitle": "Porcentaje que aprueba la protesta pacífica",
+        "y_label": "% de personas que aprueban protestas",
+        "value_domain": [35, 74],
+        "value_ticks": [40, 50, 60, 70],
+        "ci_color": "#5C7C94",
+        "palette": {
+          "Aprueba las protestas en general": "#964B00",
+          "Aprueba las protestas de grupos de oposición al gobierno": "#F44D54"
+        }
+      },
+      {
+        "id": "gobierno",
+        "title": "Actitudes hacia el gobierno",
+        "subtitle": "Porcentaje que aprueba o confia en el Presidente de la República",
+        "y_label": "% de aprobación",
+        "value_domain": [5, 76],
+        "value_ticks": [10, 20, 30, 40, 50, 60, 70],
+        "ci_color": "#7F7F7F",
+        "dividers": [
+          {
+            "at": 2.5
+          },
+          {
+            "at": 7.5
+          }
+        ],
+        "annotations": [
+          {
+            "x": 1.48,
+            "y": 50,
+            "text": "Gob. de\nGutiérrez-Palacio"
+          },
+          {
+            "x": 5,
+            "y": 40,
+            "text": "Gob. de Correa"
+          },
+          {
+            "x": 8.05,
+            "y": 50,
+            "text": "Gob. de\nMoreno"
+          }
+        ],
+        "palette": {
+          "Confía en el Presidente": "#61346B",
+          "Aprueba el trabajo del Presidente": "#BF69C2"
+        }
+      }
+    ],
+    "divider_color": "#5C7C94",
+    "divider_width": 1,
+    "value_label": "Porcentaje",
+    "value_unit": "%",
+    "decimals": 1,
+    "height": 430,
+    "height_compact": 360,
+    "source_note": "Fuente: El Barómetro de las Américas por el Proyecto de Opinión Pública de América Latina (LAPOP), www.LapopSurveys.org. Las barras representan intervalos de confianza al 95% con errores ajustados por diseño muestral multietapa y estratificado. Las encuestas fueron realizadas de enero a marzo de cada año excepto la ronda 2016, realizada de noviembre 2016 a enero 2017. Las líneas punteadas en gris representan los límites inferiores y superiores del intervalo de confianza al 95%. El porcentaje que aprueba las protestas se calcula para quienes responden números mayores a 4 (del 1 al 10). El porcentaje que confía en el Presidente se calcula para quienes responden números mayores a 4 (del 1 al 7) mientras que la aprobación se calcula para quienes responden números mayores a 3 (del 1 al 5). Los porcentajes son sobre el total de personas en edad de votar (mayores a 16) del Ecuador."
+  },
+  "source_script": "code/analysis/02_export_observable_json.R",
+  "data": [
+    {
+      "category": "2004",
+      "series": "Aprueba las protestas en general",
+      "value": 62.4866,
+      "low": 58.9277,
+      "high": 66.0455,
+      "panel": "protestas"
+    },
+    {
+      "category": "2006",
+      "series": "Aprueba las protestas en general",
+      "value": 69.4541,
+      "low": 66.5544,
+      "high": 72.3539,
+      "panel": "protestas"
+    },
+    {
+      "category": "2008",
+      "series": "Aprueba las protestas en general",
+      "value": 65.4506,
+      "low": 61.978,
+      "high": 68.9233,
+      "panel": "protestas"
+    },
+    {
+      "category": "2010",
+      "series": "Aprueba las protestas en general",
+      "value": 63.1879,
+      "low": 60.3524,
+      "high": 66.0233,
+      "panel": "protestas"
+    },
+    {
+      "category": "2012",
+      "series": "Aprueba las protestas en general",
+      "value": 55.1842,
+      "low": 51.0947,
+      "high": 59.2736,
+      "panel": "protestas"
+    },
+    {
+      "category": "2014",
+      "series": "Aprueba las protestas en general",
+      "value": 44.4979,
+      "low": 39.922,
+      "high": 49.0739,
+      "panel": "protestas"
+    },
+    {
+      "category": "2016",
+      "series": "Aprueba las protestas en general",
+      "value": 54.9213,
+      "low": 52.2441,
+      "high": 57.5985,
+      "panel": "protestas"
+    },
+    {
+      "category": "2019",
+      "series": "Aprueba las protestas en general",
+      "value": 58.4918,
+      "low": 55.9715,
+      "high": 61.0121,
+      "panel": "protestas"
+    },
+    {
+      "category": "2004",
+      "series": "Aprueba las protestas de grupos de oposición al gobierno",
+      "value": 55.0994,
+      "low": 51.8031,
+      "high": 58.3958,
+      "panel": "protestas"
+    },
+    {
+      "category": "2006",
+      "series": "Aprueba las protestas de grupos de oposición al gobierno",
+      "value": 54.6985,
+      "low": 51.4031,
+      "high": 57.9939,
+      "panel": "protestas"
+    },
+    {
+      "category": "2008",
+      "series": "Aprueba las protestas de grupos de oposición al gobierno",
+      "value": 54.2973,
+      "low": 50.8881,
+      "high": 57.7065,
+      "panel": "protestas"
+    },
+    {
+      "category": "2010",
+      "series": "Aprueba las protestas de grupos de oposición al gobierno",
+      "value": 60.6197,
+      "low": 57.5188,
+      "high": 63.7205,
+      "panel": "protestas"
+    },
+    {
+      "category": "2012",
+      "series": "Aprueba las protestas de grupos de oposición al gobierno",
+      "value": 48.1818,
+      "low": 44.0948,
+      "high": 52.2688,
+      "panel": "protestas"
+    },
+    {
+      "category": "2014",
+      "series": "Aprueba las protestas de grupos de oposición al gobierno",
+      "value": 41.1724,
+      "low": 36.4119,
+      "high": 45.9329,
+      "panel": "protestas"
+    },
+    {
+      "category": "2016",
+      "series": "Aprueba las protestas de grupos de oposición al gobierno",
+      "value": 63.9764,
+      "low": 61.7581,
+      "high": 66.1947,
+      "panel": "protestas"
+    },
+    {
+      "category": "2019",
+      "series": "Aprueba las protestas de grupos de oposición al gobierno",
+      "value": 67.3215,
+      "low": 65.0601,
+      "high": 69.583,
+      "panel": "protestas"
+    },
+    {
+      "category": "2008",
+      "series": "Confía en el Presidente",
+      "value": 51.6153,
+      "low": 48.1159,
+      "high": 55.1147,
+      "panel": "gobierno"
+    },
+    {
+      "category": "2010",
+      "series": "Confía en el Presidente",
+      "value": 52.4383,
+      "low": 49.7743,
+      "high": 55.1023,
+      "panel": "gobierno"
+    },
+    {
+      "category": "2012",
+      "series": "Confía en el Presidente",
+      "value": 61.8952,
+      "low": 58.5017,
+      "high": 65.2886,
+      "panel": "gobierno"
+    },
+    {
+      "category": "2014",
+      "series": "Confía en el Presidente",
+      "value": 69.0074,
+      "low": 65.5401,
+      "high": 72.4748,
+      "panel": "gobierno"
+    },
+    {
+      "category": "2016",
+      "series": "Confía en el Presidente",
+      "value": 49.6403,
+      "low": 46.7136,
+      "high": 52.567,
+      "panel": "gobierno"
+    },
+    {
+      "category": "2019",
+      "series": "Confía en el Presidente",
+      "value": 31.201,
+      "low": 28.6871,
+      "high": 33.715,
+      "panel": "gobierno"
+    },
+    {
+      "category": "2004",
+      "series": "Aprueba el trabajo del Presidente",
+      "value": 13.3652,
+      "low": 11.6143,
+      "high": 15.116,
+      "panel": "gobierno"
+    },
+    {
+      "category": "2006",
+      "series": "Aprueba el trabajo del Presidente",
+      "value": 9.5406,
+      "low": 7.9715,
+      "high": 11.1098,
+      "panel": "gobierno"
+    },
+    {
+      "category": "2008",
+      "series": "Aprueba el trabajo del Presidente",
+      "value": 50.8316,
+      "low": 47.2699,
+      "high": 54.3933,
+      "panel": "gobierno"
+    },
+    {
+      "category": "2010",
+      "series": "Aprueba el trabajo del Presidente",
+      "value": 47.6384,
+      "low": 44.8095,
+      "high": 50.4672,
+      "panel": "gobierno"
+    },
+    {
+      "category": "2012",
+      "series": "Aprueba el trabajo del Presidente",
+      "value": 64.0751,
+      "low": 60.9685,
+      "high": 67.1816,
+      "panel": "gobierno"
+    },
+    {
+      "category": "2014",
+      "series": "Aprueba el trabajo del Presidente",
+      "value": 70.263,
+      "low": 67.1825,
+      "high": 73.3435,
+      "panel": "gobierno"
+    },
+    {
+      "category": "2016",
+      "series": "Aprueba el trabajo del Presidente",
+      "value": 55.4098,
+      "low": 52.6162,
+      "high": 58.2035,
+      "panel": "gobierno"
+    },
+    {
+      "category": "2019",
+      "series": "Aprueba el trabajo del Presidente",
+      "value": 30.2234,
+      "low": 27.4615,
+      "high": 32.9853,
+      "panel": "gobierno"
+    }
+  ]
+}
