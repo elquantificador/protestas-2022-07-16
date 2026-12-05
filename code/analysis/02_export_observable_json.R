@@ -239,9 +239,9 @@ grafico2 <- list(
         ci_color = "#7F7F7F",
         dividers = list(list(at = 2.5), list(at = 7.5)),
         annotations = list(
-          list(x = 1.48, y = 50, text = "Gob. de\nGutiérrez-Palacio"),
+          list(x = 1.6, y = 38, text = "Gob. de\nGutiérrez-\nPalacio"),
           list(x = 5, y = 40, text = "Gob. de Correa"),
-          list(x = 8.05, y = 50, text = "Gob. de\nMoreno")
+          list(x = 8.05, y = 66, text = "Gob. de\nMoreno")
         ),
         palette = list(
           "Confía en el Presidente" = "#61346B",
