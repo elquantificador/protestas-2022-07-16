@@ -14,7 +14,7 @@ tags:
 - LAPOP
 - Opinión pública
 description: El Ecuador finalizó junio del 2022 con 18 días de fuertes protestas contra el gobierno, por lo que consideramos importante darle una mirada cuantitativa a los datos de la protesta social. Nos encontramos con algunos hallazgos interesantes sobre cómo los ecuatorianos se comportan en los tiempos de protesta.
-doc_id: QNT-E60D-D30A-6245
+doc_id: QNT-FFD8-6909-17A6
 edition: Julio 2022-Enero 2023
 bibliography: references.bib
 csl: citation-es.csl
