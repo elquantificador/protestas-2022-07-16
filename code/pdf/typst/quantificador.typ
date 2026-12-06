@@ -278,19 +278,6 @@
     margin: (top: 3.2cm, bottom: 3cm, x: 2.8cm),
     header-ascent: 40%,
     footer-descent: 40%,
-    // Marca de agua tenue con la dirección del sitio, en todas las páginas
-    // menos la portada.
-    background: context {
-      if not portada or counter(page).get().first() > 1 {
-        place(
-          center + horizon,
-          rotate(
-            -32deg,
-            text(size: 46pt, weight: 700, tracking: 1pt, fill: azul.transparentize(93%))[elquantificador.org],
-          ),
-        )
-      }
-    },
     header: context {
       if not portada or counter(page).get().first() > 1 {
         set text(size: 8.5pt, fill: gris)
