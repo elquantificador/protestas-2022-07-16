@@ -4,7 +4,7 @@
 # Purpose: Revisa el PDF que escribió build_pdf.py con las mismas reglas que
 #          `make check` de la revista del sitio: los metadatos (título,
 #          autores, licencia CC BY-NC 4.0, identificador), el pie con el
-#          identificador, la marca de agua, la nota final y que el texto
+#          identificador, la nota final y que el texto
 #          fuente aparezca en el PDF en fragmentos de 60 caracteres. Con
 #          --expect-doc-id compara el identificador con el de la edición. Un
 #          PDF que no pasa no se publica.
@@ -66,7 +66,7 @@ def check_marks(pdf: Path, meta: dict, expect_doc_id: str | None) -> list[str]:
         problems.append(f"el DocumentID del PDF es {custom}")
     pages = [page.get_text() for page in doc]
     if doc_id not in pages[0] or "elquantificador.org" not in pages[0]:
-        problems.append("falta el pie con el identificador o la marca de agua")
+        problems.append("falta el pie con el identificador y el sitio")
     if CLOSING not in pages[-1]:
         problems.append(f"falta la nota final {CLOSING!r}")
     doc.close()

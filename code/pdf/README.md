@@ -61,7 +61,7 @@ python code/pdf/check_pdf.py outputs/pdf/<fecha>-<slug>.pdf --expect-doc-id QNT-
 ```
 
 Revisa el título, los autores, la licencia y el identificador en los metadatos,
-el pie con el identificador, la marca de agua, la nota final y que el texto del
+el pie con el identificador, la nota final y que el texto del
 artículo aparezca en el PDF (las mismas reglas que `make check` de la revista). Usa
 `pdftotext` (variable `PDFTOTEXT`). Un PDF que no pasa no se publica.
 
