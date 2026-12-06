@@ -37,7 +37,7 @@
 // de la primera página donde cabe y el texto rellena el resto, para no dejar
 // huecos. Una imagen más alta que el límite se reduce, y una de baja
 // resolución no se amplía más allá de `ancho-max`.
-#let grafico(ruta, alt: "", caption: none, note: none, ancho-max: none) = place(
+#let grafico(ruta, alt: "", caption: none, note: none, ancho-max: none, alto-max: alto-maximo-grafico) = place(
   auto,
   float: true,
   clearance: 1.8em,
@@ -57,8 +57,8 @@
     layout(size => {
       let ancho = if ancho-max != none and ancho-max < size.width { ancho-max } else { size.width }
       let medida = measure(image(ruta))
-      if medida.height / medida.width * ancho > alto-maximo-grafico {
-        align(center, image(ruta, height: alto-maximo-grafico, alt: alt))
+      if medida.height / medida.width * ancho > alto-max {
+        align(center, image(ruta, height: alto-max, alt: alt))
       } else {
         align(center, image(ruta, width: ancho, alt: alt))
       }
@@ -197,6 +197,8 @@
 // Nota final de un PDF de artículo: origen, licencia, cómo citar e identificador.
 // `meta` es el meta.yaml del artículo.
 #let colofon-articulo(meta, editorial) = {
+  // Los gráficos que todavía flotan van antes de la nota final, que cierra el artículo.
+  place.flush()
   let anio = meta.date.slice(0, 4)
   v(1.4cm, weak: true)
   caja-colofon[
