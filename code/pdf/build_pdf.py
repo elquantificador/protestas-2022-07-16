@@ -8,7 +8,8 @@
 #          metadatos de autoría y licencia (CC BY-NC 4.0).
 # Inputs:  <repo>/article/index.md (o index.Rmd, con --knit), article/references.bib,
 #          article/citation-es.csl, article/images/, code/pdf/typst/,
-#          code/pdf/filters/, code/pdf/fonts/
+#          code/pdf/filters/, code/pdf/fonts/; con --graficos, los
+#          <imagen>-web.pdf que dibuja revista/scripts/graficos.py del sitio
 # Outputs: <repo>/outputs/pdf/<fecha>-<slug>.pdf,
 #          code/pdf/build/<slug>/ (intermedios, no se versionan)
 # ============================================================
@@ -107,7 +108,10 @@ def heading_shift(markdown: str) -> int:
     return 2 - min(levels) if levels else 0
 
 
-def copy_images(body: str, repo: Path, img_dir: Path) -> str:
+def copy_images(body: str, repo: Path, img_dir: Path, charts: Path | None) -> str:
+    # Con --graficos, junto a cada imagen se copia su <imagen>-web.pdf, el
+    # gráfico interactivo del sitio dibujado con el tema común. figuras.lua lo
+    # usa en lugar de la imagen de R; un gráfico sin versión web sigue con ella.
     copied: dict[str, str] = {}
 
     def repl(match: re.Match[str]) -> str:
@@ -121,6 +125,11 @@ def copy_images(body: str, repo: Path, img_dir: Path) -> str:
         if path not in copied:
             img_dir.mkdir(parents=True, exist_ok=True)
             shutil.copy2(source, img_dir / source.name)
+            web = charts / f"{source.stem}-web.pdf" if charts else None
+            if web and web.exists():
+                shutil.copy2(web, img_dir / web.name)
+            elif charts:
+                logger.info("sin gráfico web, queda la imagen: %s", path)
             copied[path] = f"img/{source.name}"
         return f"{match.group(1)}{copied[path]}{match.group(3)}"
 
@@ -156,9 +165,12 @@ def to_typst(article: Path, build: Path, body: str, bibliography: str | None, cs
         f"--lua-filter={PACKAGE / 'filters' / 'referencias.lua'}",
         str(source),
     ]
-    # Las imágenes se escriben con ruta desde la raíz de Typst (code/pdf/).
+    # Las imágenes se escriben con ruta desde la raíz de Typst (code/pdf/), y
+    # pandoc corre desde ahí para que figuras.lua encuentre cada archivo.
     env = {**os.environ, "REVISTA_DIR": build.relative_to(PACKAGE).as_posix()}
-    result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", env=env)
+    result = subprocess.run(
+        command, capture_output=True, text=True, encoding="utf-8", env=env, cwd=PACKAGE
+    )
     if result.returncode != 0:
         raise SystemExit(f"pandoc falló:\n{result.stderr}")
     if result.stderr.strip():
@@ -182,7 +194,9 @@ def to_reference(article: Path, build: Path, bibliography: str | None, csl: str)
         "REVISTA_DIR": build.relative_to(PACKAGE).as_posix(),
         "REVISTA_REF": "1",
     }
-    result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", env=env)
+    result = subprocess.run(
+        command, capture_output=True, text=True, encoding="utf-8", env=env, cwd=PACKAGE
+    )
     if result.returncode != 0:
         raise SystemExit(f"pandoc falló al escribir el texto de referencia:\n{result.stderr}")
     (build / "reference.txt").write_text(result.stdout, encoding="utf-8")
@@ -317,6 +331,11 @@ def main() -> None:
         "--doc-id",
         help="identificador del documento; por defecto, `doc_id` del front matter o una huella del texto",
     )
+    parser.add_argument(
+        "--graficos",
+        type=Path,
+        help="carpeta con los <imagen>-web.pdf del artículo (revista/build/content/<edición>/<slug>/img/ del sitio)",
+    )
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
 
@@ -341,7 +360,8 @@ def main() -> None:
         shutil.rmtree(build)
     build.mkdir(parents=True)
 
-    body = copy_images(body, repo, build / "img")
+    charts = args.graficos.resolve() if args.graficos else None
+    body = copy_images(body, repo, build / "img", charts)
 
     # `nocite` lista referencias que no se citan en el texto (`@*` las incluye
     # todas). Pandoc solo lo lee de un bloque de metadatos dentro del cuerpo.

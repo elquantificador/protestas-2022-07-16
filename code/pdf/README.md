@@ -20,6 +20,16 @@ python code/pdf/build_pdf.py . --site ../quantificador
 - `--site` es opcional. Sirve para convertir los slugs de los autores
   (`daniel-sanchez`) en su nombre, leyendo `content/los-quantificadores/` del
   sitio.
+- `--graficos` es opcional. Es la carpeta con los gráficos del artículo que la
+  revista dibuja desde los datos del sitio con el tema común:
+  `revista/build/content/<edición>/<slug>/img/` del sitio, después de
+  `make extract graficos` en `revista/`. Cada imagen que tenga ahí su
+  `<imagen>-web.pdf` se reemplaza por ese PDF vectorial, como en la revista; las
+  demás quedan con la imagen de R.
+
+```text
+python code/pdf/build_pdf.py . --site ../quantificador   --graficos ../quantificador/revista/build/content/<edición>/<slug>/img
+```
 
 Herramientas: Typst 0.15.1, Pandoc 3.6.3, Python 3.10 o superior con PyYAML y
 PyMuPDF (`pip install -r code/pdf/requirements.txt`) y R con knitr para `--knit`.
@@ -58,7 +68,8 @@ artículo aparezca en el PDF (las mismas reglas que `make check` de la revista).
 ## Qué hace
 
 1. Lee el front matter y el texto de `article/index.md`. El texto no se reescribe.
-2. Copia las imágenes de `article/` a `code/pdf/build/<slug>/img/`.
+2. Copia las imágenes de `article/` a `code/pdf/build/<slug>/img/` y, con
+   `--graficos`, el `<imagen>-web.pdf` de cada una que lo tenga.
 3. Convierte el texto a Typst con Pandoc y los filtros de `filters/` (figuras con
    pie y nota, lista de referencias con `article/citation-es.csl`).
 4. Compila con Typst usando solo las fuentes de `fonts/`.

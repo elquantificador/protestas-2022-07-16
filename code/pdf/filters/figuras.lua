@@ -82,7 +82,7 @@ end
 -- Una imagen de baja resolución no se amplía más allá de 150 ppp. Devuelve el
 -- ancho máximo en puntos, o nil si la imagen aguanta el ancho de la columna.
 local function max_width(path)
-  if path:lower():match("%.svg$") then
+  if path:lower():match("%.svg$") or path:lower():match("%.pdf$") then
     return nil
   end
   local file = io.open(path, "rb")
@@ -132,10 +132,26 @@ local function figure_blocks(blocks)
           table.insert(out, pandoc.Para(note))
         end
       else
-        local call = "#grafico(" .. typst_string("/" .. article_dir .. "/" .. image.src)
-        local limit = max_width(article_dir .. "/" .. image.src)
+        -- Si build_pdf.py copió el gráfico dibujado desde los datos del sitio
+        -- (--graficos), se usa ese PDF vectorial en lugar de la imagen de R.
+        local src = image.src
+        local web = src:gsub("%.%w+$", "-web.pdf")
+        local web_file = io.open(article_dir .. "/" .. web, "rb")
+        local is_web = false
+        if web_file then
+          web_file:close()
+          src = web
+          is_web = true
+        end
+        local call = "#grafico(" .. typst_string("/" .. article_dir .. "/" .. src)
+        local limit = max_width(article_dir .. "/" .. src)
         if limit then
           call = call .. ", ancho-max: " .. limit
+        end
+        -- Un gráfico dibujado desde los datos del sitio puede crecer hasta
+        -- 19 cm de alto antes de reducirse: así no se achica su letra.
+        if is_web then
+          call = call .. ", alto-max: 19cm"
         end
         call = call .. ", alt: " .. typst_string(stringify(image.caption))
         if caption then
